@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
+using TravelingApplication.Models;
 
-namespace TravelingApplication
+namespace TravelingApplication.ModelValidators
 {
     public class GetExchangeRequestModelValidator : AbstractValidator<GetExchangeRequestModel>
     {

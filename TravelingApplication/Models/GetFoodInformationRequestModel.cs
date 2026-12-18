@@ -1,4 +1,4 @@
-﻿namespace TravelingApplication
+﻿namespace TravelingApplication.Models
 {
     public class GetFoodInformationRequestModel
     {

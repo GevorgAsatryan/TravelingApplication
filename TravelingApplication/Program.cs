@@ -13,6 +13,7 @@ using Polly.Timeout;
 using System.Text;
 using System.Threading.RateLimiting;
 using TravelingApplication.Configuration;
+using TravelingApplication.ModelValidators;
 
 namespace TravelingApplication
 {
