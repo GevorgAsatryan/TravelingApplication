@@ -13,6 +13,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.Options;
 using TravelingApplication.Configuration;
+using TravelingApplication.Models;
 
 namespace TravelingApplication.Controllers
 {

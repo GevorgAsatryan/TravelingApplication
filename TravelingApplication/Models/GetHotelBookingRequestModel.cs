@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
-namespace TravelingApplication
+namespace TravelingApplication.Models
 {
     public class GetHotelBookingRequestModel
     {
