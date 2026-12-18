@@ -435,6 +435,10 @@ namespace TravelingApplication
 
             app.UseHttpsRedirection();
 
+            // Serve the front-end (wwwroot/index.html) at the site root
+            app.UseDefaultFiles();
+            app.UseStaticFiles();
+
             app.UseAuthentication();
             app.UseAuthorization();
 

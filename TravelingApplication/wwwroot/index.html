@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traveling Application | Plan your whole trip in one place</title>
+  <meta name="description" content="Weather, country info, local food, currency conversion, hotels and flights, all in one place.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to planner</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Traveling Application home">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="url(#lg)"/>
+          <path d="M7 18.5l18-8-5.5 13-3.2-5.1-5.3 2.6z" fill="#fff"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>
+        </svg>
+        <span>Traveling</span>
+      </a>
+      <div id="authArea" class="auth-area"></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Weather · Country info · Food · Currency · Hotels · Flights</p>
+        <h1>Your whole trip,<br><em>in one place.</em></h1>
+        <p class="lead">Check the forecast, learn about where you're going, convert your money, then book a hotel and flight without juggling a dozen tabs.</p>
+        <svg class="hero-art" viewBox="0 0 520 300" aria-hidden="true">
+          <circle cx="400" cy="90" r="64" fill="url(#sun)"/>
+          <path d="M20 250 C 140 60, 300 280, 480 70" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+          <g transform="translate(468 62) rotate(-35)"><path d="M-14 3l28-7-9 18-5-8-8 4z" fill="#fff"/></g>
+          <ellipse cx="130" cy="70" rx="46" ry="14" fill="rgba(255,255,255,.14)"/>
+          <ellipse cx="170" cy="58" rx="34" ry="11" fill="rgba(255,255,255,.14)"/>
+          <ellipse cx="300" cy="200" rx="52" ry="14" fill="rgba(255,255,255,.1)"/>
+          <defs><radialGradient id="sun"><stop offset="0" stop-color="#fed7aa"/><stop offset=".55" stop-color="#fb923c"/><stop offset="1" stop-color="#f43f5e" stop-opacity=".0"/></radialGradient></defs>
+        </svg>
+      </div>
+    </section>
+
+    <section id="planner" class="wrap planner" aria-label="Trip planner">
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Planner tools">
+          <button class="tab" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="true"><span aria-hidden="true">🧭</span> Explore</button>
+          <button class="tab" role="tab" id="tab-currency" aria-controls="panel-currency" aria-selected="false" tabindex="-1"><span aria-hidden="true">💱</span> Currency</button>
+          <button class="tab" role="tab" id="tab-hotels" aria-controls="panel-hotels" aria-selected="false" tabindex="-1"><span aria-hidden="true">🏨</span> Hotels <i class="lock" data-lock title="Sign in required">🔒</i></button>
+          <button class="tab" role="tab" id="tab-flights" aria-controls="panel-flights" aria-selected="false" tabindex="-1"><span aria-hidden="true">✈️</span> Flights <i class="lock" data-lock title="Sign in required">🔒</i></button>
+        </div>
+
+        <!-- Explore -->
+        <div class="panel" role="tabpanel" id="panel-explore" aria-labelledby="tab-explore">
+          <form id="exploreForm" class="form grid-3" novalidate>
+            <label class="field">City
+              <input name="city" placeholder="e.g. Rome" autocomplete="off" required>
+            </label>
+            <label class="field">Country
+              <input name="country" list="countryList" placeholder="e.g. Italy" autocomplete="off" required>
+            </label>
+            <label class="field"><span>Cuisine <small>(for local dishes)</small></span>
+              <input name="cuisine" list="cuisineList" placeholder="Auto-detected, or e.g. Italian" autocomplete="off">
+            </label>
+            <div class="actions span-all">
+              <button class="btn primary" type="submit">Explore destination</button>
+              <span class="hint">Shows the forecast, country facts and local dishes together.</span>
+            </div>
+          </form>
+          <div id="exploreResults" class="results" aria-live="polite"></div>
+        </div>
+
+        <!-- Currency -->
+        <div class="panel" role="tabpanel" id="panel-currency" aria-labelledby="tab-currency" hidden>
+          <form id="currencyForm" class="form currency-grid" novalidate>
+            <label class="field">Amount
+              <input name="amount" type="number" min="0" step="any" value="100" inputmode="decimal" required>
+            </label>
+            <label class="field">From
+              <input name="from" list="currencyList" value="USD" maxlength="3" class="upper" autocomplete="off" required>
+            </label>
+            <button class="icon-btn swap" type="button" id="swapBtn" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+            <label class="field">To
+              <input name="to" list="currencyList" value="EUR" maxlength="3" class="upper" autocomplete="off" required>
+            </label>
+            <div class="actions span-all">
+              <button class="btn primary" type="submit">Convert</button>
+              <span class="hint">Use 3-letter currency codes such as USD, EUR, GBP, AMD.</span>
+            </div>
+          </form>
+          <div id="currencyResults" class="results" aria-live="polite"></div>
+        </div>
+
+        <!-- Hotels -->
+        <div class="panel" role="tabpanel" id="panel-hotels" aria-labelledby="tab-hotels" hidden>
+          <div class="notice" data-auth-notice hidden>
+            <span>🔒 Booking links are for signed-in travellers.</span>
+            <button class="btn small" type="button" data-open-auth>Sign in</button>
+          </div>
+          <form id="hotelForm" class="form grid-4" novalidate>
+            <label class="field span-2"><span>Destination <small>(city or country)</small></span>
+              <input name="destination" placeholder="e.g. Paris" autocomplete="off" required>
+            </label>
+            <label class="field">Check-in
+              <input name="checkin" type="date" required>
+            </label>
+            <label class="field">Check-out
+              <input name="checkout" type="date" required>
+            </label>
+            <div class="field">Adults
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="Fewer adults">−</button>
+                <input name="adults" type="number" min="1" max="30" value="2" aria-label="Adults">
+                <button type="button" data-step="1" aria-label="More adults">+</button>
+              </div>
+            </div>
+            <div class="field">Children
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="Fewer children">−</button>
+                <input name="children" type="number" min="0" max="30" value="0" aria-label="Children">
+                <button type="button" data-step="1" aria-label="More children">+</button>
+              </div>
+            </div>
+            <div class="actions span-2 end">
+              <button class="btn primary" type="submit">Find hotels</button>
+            </div>
+          </form>
+          <div id="hotelResults" class="results" aria-live="polite"></div>
+        </div>
+
+        <!-- Flights -->
+        <div class="panel" role="tabpanel" id="panel-flights" aria-labelledby="tab-flights" hidden>
+          <div class="notice" data-auth-notice hidden>
+            <span>🔒 Booking links are for signed-in travellers.</span>
+            <button class="btn small" type="button" data-open-auth>Sign in</button>
+          </div>
+          <form id="flightForm" class="form grid-4" novalidate>
+            <label class="field">Flying from
+              <input name="from" placeholder="e.g. Yerevan" autocomplete="off" required>
+            </label>
+            <label class="field">Flying to
+              <input name="to" placeholder="e.g. Paris" autocomplete="off" required>
+            </label>
+            <label class="field">Departing
+              <input name="departing" type="date" required>
+            </label>
+            <label class="field">Returning
+              <input name="returning" type="date">
+            </label>
+            <div class="actions span-all">
+              <button class="btn primary" type="submit">Find flights</button>
+              <label class="check"><input type="checkbox" name="oneway"> One way</label>
+            </div>
+          </form>
+          <div id="flightResults" class="results" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Traveling Application · Weather, currency, hotel and flight services behind one sign-in.</div>
+  </footer>
+
+  <!-- Auth dialog -->
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <button class="close" type="button" data-close-auth aria-label="Close">✕</button>
+    <h2 id="authTitle">Welcome aboard</h2>
+    <div class="seg" role="tablist" aria-label="Account">
+      <button type="button" role="tab" id="seg-login" aria-selected="true" data-auth-mode="login">Sign in</button>
+      <button type="button" role="tab" id="seg-register" aria-selected="false" data-auth-mode="register">Create account</button>
+    </div>
+
+    <form id="loginForm" class="form stack" novalidate>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field">Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" data-auth-error role="alert" hidden></p>
+      <button class="btn primary block" type="submit">Sign in</button>
+    </form>
+
+    <form id="registerForm" class="form stack" novalidate hidden>
+      <label class="field">Username
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field">Password
+        <input name="password" type="password" autocomplete="new-password" required>
+      </label>
+      <p class="form-error" data-auth-error role="alert" hidden></p>
+      <button class="btn primary block" type="submit">Create account</button>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <datalist id="countryList"></datalist>
+  <datalist id="cuisineList"></datalist>
+  <datalist id="currencyList"></datalist>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
